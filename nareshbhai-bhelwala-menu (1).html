@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shree Nareshbhai Bhelwala — Digital Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon-deep:#3a0712;
+    --maroon:#5c0f22;
+    --maroon-light:#7a1730;
+    --gold:#f4b731;
+    --gold-soft:#f7cf6b;
+    --cream:#fbf2df;
+    --cream-dim:#efdfc0;
+    --chili:#d3401f;
+    --leaf:#6fa441;
+    --ink:#2a0a10;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--maroon-deep);
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(244,183,49,0.06), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(211,64,31,0.08), transparent 45%);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1100px; margin:0 auto; padding:0 20px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:64px 20px 40px;
+    text-align:center;
+    border-bottom:1px solid rgba(244,183,49,0.25);
+    overflow:hidden;
+  }
+  .hero::before, .hero::after{
+    content:"";
+    position:absolute;
+    top:0; bottom:0;
+    width:14px;
+    background:repeating-linear-gradient(45deg, var(--gold), var(--gold) 6px, transparent 6px, transparent 12px);
+    opacity:0.35;
+  }
+  .hero::before{left:0;}
+  .hero::after{right:0;}
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid rgba(244,183,49,0.4);
+    padding:6px 18px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  .badge svg{width:14px; height:14px;}
+  h1.brand{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:clamp(38px, 7vw, 74px);
+    margin:0;
+    line-height:1;
+    color:var(--cream);
+    text-shadow:0 3px 0 rgba(0,0,0,0.25);
+  }
+  h1.brand span{color:var(--gold);}
+  .tagline{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    color:var(--gold-soft);
+    font-size:19px;
+    margin:10px 0 26px;
+  }
+  .locations{
+    display:flex;
+    gap:28px;
+    justify-content:center;
+    flex-wrap:wrap;
+    font-size:13.5px;
+    color:var(--cream-dim);
+    line-height:1.5;
+  }
+  .locations .pin{color:var(--chili); margin-right:6px;}
+
+  /* ---------- NAV ---------- */
+  nav.tabs{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(58,7,18,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(244,183,49,0.25);
+    padding:14px 20px;
+  }
+  .tabs-row{
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .tab-btn{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    background:transparent;
+    color:var(--cream-dim);
+    border:1px solid rgba(244,183,49,0.3);
+    padding:8px 20px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:all .2s ease;
+    letter-spacing:0.02em;
+  }
+  .tab-btn:hover{ border-color:var(--gold); color:var(--gold-soft); }
+  .tab-btn.active{
+    background:var(--gold);
+    color:var(--ink);
+    border-color:var(--gold);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section.category{
+    padding:56px 20px 20px;
+    scroll-margin-top:82px;
+  }
+  .cat-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:6px;
+  }
+  .cat-num{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    color:var(--chili);
+    font-size:17px;
+  }
+  h2.cat-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:clamp(28px, 4vw, 40px);
+    color:var(--gold);
+    margin:0;
+  }
+  .cat-desc{
+    color:var(--cream-dim);
+    font-size:15px;
+    max-width:640px;
+    margin:8px 0 30px;
+    line-height:1.6;
+  }
+  .rule{
+    height:2px;
+    background:repeating-linear-gradient(90deg, var(--gold) 0 8px, transparent 8px 16px);
+    opacity:0.5;
+    margin-bottom:32px;
+  }
+
+  .subgroup{ margin-bottom:34px; }
+  .subgroup-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size:18px;
+    color:var(--gold-soft);
+    margin:0 0 14px;
+    padding-bottom:6px;
+    border-bottom:1px dashed rgba(244,183,49,0.3);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+    gap:14px;
+  }
+  .card{
+    background:linear-gradient(160deg, var(--maroon) 0%, var(--maroon-light) 100%);
+    border:1px solid rgba(244,183,49,0.18);
+    border-radius:14px;
+    padding:16px 18px;
+    transition:transform .18s ease, border-color .18s ease;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    border-color:rgba(244,183,49,0.55);
+  }
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .item-name{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size:17px;
+    color:var(--cream);
+    margin:0;
+  }
+  .price{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    color:var(--gold);
+    font-size:16px;
+    white-space:nowrap;
+  }
+  .price small{
+    font-family:'Work Sans', sans-serif;
+    font-weight:500;
+    color:var(--cream-dim);
+    font-size:11px;
+  }
+  .item-desc{
+    font-size:13.5px;
+    color:var(--cream-dim);
+    line-height:1.55;
+    margin:8px 0 0;
+  }
+  .multi-price{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    align-items:flex-end;
+    font-size:13px;
+  }
+  .multi-price .row{ display:flex; gap:8px; white-space:nowrap; }
+  .multi-price .row span.lbl{ color:var(--cream-dim); font-weight:500; font-family:'Work Sans'; font-size:11px; }
+  .multi-price .row span.val{ color:var(--gold); font-weight:700; font-family:'Baloo 2', sans-serif; }
+
+  .mrp-tag{
+    font-size:11px;
+    color:var(--leaf);
+    font-weight:600;
+    letter-spacing:0.04em;
+  }
+
+  /* Extras */
+  .extras-strip{
+    margin-top:10px;
+    font-size:12px;
+    color:var(--cream-dim);
+    background:rgba(0,0,0,0.15);
+    border-left:3px solid var(--chili);
+    padding:8px 12px;
+    border-radius:6px;
+    font-style:italic;
+  }
+
+  footer{
+    text-align:center;
+    padding:50px 20px 60px;
+    color:var(--cream-dim);
+    font-size:13px;
+    border-top:1px solid rgba(244,183,49,0.2);
+    margin-top:30px;
+  }
+  footer .foot-brand{
+    font-family:'Baloo 2', sans-serif;
+    color:var(--gold);
+    font-weight:700;
+    font-size:18px;
+    margin-bottom:6px;
+  }
+
+  @media (max-width: 560px){
+    .locations{ flex-direction:column; gap:10px; }
+    .tabs-row{ justify-content:flex-start; overflow-x:auto; padding-bottom:2px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .card{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+    Since the streets of Surat
+  </span>
+  <h1 class="brand">Shree Nareshbhai <span>Bhelwala</span></h1>
+  <p class="tagline">"A legacy of Taste"</p>
+  <div class="locations">
+    <div><span class="pin">📍</span>G-27, Muktanand Nagar, beside Goverdhan Medical, near Mahalaxmi Fast Food, Gujarat Gas Circle, Adajan</div>
+    <div><span class="pin">📍</span>3/4136, Daliyasberi Navapura, Near Bhagal Char Rasta, 395003</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-row" id="tabsRow">
+    <button class="tab-btn active" data-target="appetizers">Appetizers</button>
+    <button class="tab-btn" data-target="mains">Main Course</button>
+    <button class="tab-btn" data-target="desserts">Desserts</button>
+    <button class="tab-btn" data-target="beverages">Beverages</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===================== APPETIZERS ===================== -->
+  <section class="category" id="appetizers">
+    <div class="cat-head"><span class="cat-num">01</span><h2 class="cat-title">Appetizers</h2></div>
+    <p class="cat-desc">Surat's chaat-corner classics, hand-mixed bhel, momos, loaded fries and Indo-Chinese starters — everything meant for sharing before the main plate arrives.</p>
+    <div class="rule"></div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Chaat Corner</h3>
+      <div class="grid">
+        <div class="card"><div class="card-top"><h4 class="item-name">SP Bhel</h4><span class="price">₹59</span></div><p class="item-desc">The house signature — puffed rice, sev and crunchy farsan tossed with tangy-sweet chutneys and fresh onion-tomato.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">SP Suki Bhel</h4><span class="price">₹59</span></div><p class="item-desc">A dry, chutney-free take on the classic bhel — pure crunch of sev, farsan and puffed rice.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Paani Puri (6 pcs)</h4><span class="price">₹39</span></div><p class="item-desc">Crisp hollow puris filled with spiced potato and a burst of chilled, tangy jal-jeera water.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Masala Puri (6 pcs)</h4><span class="price">₹39</span></div><p class="item-desc">Crushed puris loaded with spiced ragda, chutneys and a shower of crunchy sev.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Dahi Khasta Kachori</h4><span class="price">₹64</span></div><p class="item-desc">Flaky kachori smothered in cool whisked curd, sweet-tangy chutneys and sev.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Dahi Puri</h4><span class="price">₹64</span></div><p class="item-desc">Crisp puris cradling potato, curd, chutneys and sev in one cool-spicy bite.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Dahi Vada (2 pcs)</h4><span class="price">₹64</span></div><p class="item-desc">Soft lentil dumplings soaked in creamy curd, finished with chutneys and roasted cumin.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Dahi Bataka Puri (5 pcs)</h4><span class="price">₹69</span></div><p class="item-desc">Potato-stuffed puris draped in curd and chutneys — a creamier spin on the classic.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Sev Bataka Puri (5 pcs)</h4><span class="price">₹69</span></div><p class="item-desc">Potato puris piled high with sev, onions and a duo of sweet and spicy chutneys.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Delhi Chaat</h4><span class="price">₹69</span></div><p class="item-desc">A North-Indian favourite of crisp papdi, boiled potato, chana and chutneys, finished with curd and sev.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Papdi Chaat</h4><span class="price">₹69</span></div><p class="item-desc">Crunchy papdi topped with potato, curd, chutneys and a generous sprinkle of sev.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Ragda Petish</h4><span class="price">₹59</span></div><p class="item-desc">Warm white-pea ragda ladled over crisp patties, finished with chutneys and sev.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Ragda Samosa</h4><span class="price">₹64</span></div><p class="item-desc">Flaky samosas crushed and drowned in spiced ragda, chutneys and onion.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Ragda Kachori</h4><span class="price">₹64</span></div><p class="item-desc">Crisp kachori soaking up hot ragda curry, topped with tangy chutneys.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Collegian Bhel</h4><span class="price">₹49</span></div><p class="item-desc">A light, budget-friendly bhel mix — quick, crunchy and perfect between classes.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Basket Chaat (5 pcs)</h4><span class="price">₹69</span></div><p class="item-desc">Crisp edible baskets filled with spiced potato, curd, chutneys and sev.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Masala Khakhra</h4><span class="price">₹79</span></div><p class="item-desc">Thin roasted khakhra crisps loaded with onion, sev, spices and chutneys.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Cheese Masala Khakhra</h4><span class="price">₹119</span></div><p class="item-desc">Our masala khakhra taken up a notch with a generous melt of cheese.</p></div>
+      </div>
+      <div class="extras-strip">Extra cheese +₹40 on eligible chaat items.</div>
+    </div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Surti Bhel Mix — sold by weight</h3>
+      <div class="grid">
+        <div class="card"><div class="card-top"><h4 class="item-name">Mix Farsan</h4><div class="multi-price"><div class="row"><span class="lbl">250g</span><span class="val">₹90</span></div><div class="row"><span class="lbl">500g</span><span class="val">₹170</span></div><div class="row"><span class="lbl">1kg</span><span class="val">₹340</span></div></div></div><p class="item-desc">A hand-blended assortment of Surat's favourite crunchy namkeens.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Sev</h4><div class="multi-price"><div class="row"><span class="lbl">250g</span><span class="val">₹90</span></div><div class="row"><span class="lbl">500g</span><span class="val">₹170</span></div><div class="row"><span class="lbl">1kg</span><span class="val">₹340</span></div></div></div><p class="item-desc">Fine, golden gram-flour strands, fried crisp and lightly spiced.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Sev Puri ni Puri</h4><div class="multi-price"><div class="row"><span class="lbl">250g</span><span class="val">₹90</span></div><div class="row"><span class="lbl">500g</span><span class="val">₹170</span></div><div class="row"><span class="lbl">1kg</span><span class="val">₹340</span></div></div></div><p class="item-desc">Bite-sized crisp puris made for piling high with sev and chutneys at home.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Chevdo</h4><div class="multi-price"><div class="row"><span class="lbl">250g</span><span class="val">₹90</span></div><div class="row"><span class="lbl">500g</span><span class="val">₹170</span></div><div class="row"><span class="lbl">1kg</span><span class="val">₹340</span></div></div></div><p class="item-desc">Classic Gujarati flattened-rice mix, roasted with peanuts and a hint of spice.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Chana Dal</h4><div class="multi-price"><div class="row"><span class="lbl">250g</span><span class="val">₹90</span></div><div class="row"><span class="lbl">500g</span><span class="val">₹170</span></div><div class="row"><span class="lbl">1kg</span><span class="val">₹340</span></div></div></div><p class="item-desc">Roasted split-gram lentils, salted and lightly spiced for a nutty crunch.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Teekhi Boondi</h4><div class="multi-price"><div class="row"><span class="lbl">250g</span><span class="val">₹90</span></div><div class="row"><span class="lbl">500g</span><span class="val">₹170</span></div><div class="row"><span class="lbl">1kg</span><span class="val">₹340</span></div></div></div><p class="item-desc">Tiny fried gram-flour pearls with a fiery, spiced finish.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Mori Boondi</h4><div class="multi-price"><div class="row"><span class="lbl">250g</span><span class="val">₹90</span></div><div class="row"><span class="lbl">500g</span><span class="val">₹170</span></div><div class="row"><span class="lbl">1kg</span><span class="val">₹340</span></div></div></div><p class="item-desc">Coarser boondi with a satisfying bite, mildly spiced and salted.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Teekha Gathiya</h4><div class="multi-price"><div class="row"><span class="lbl">250g</span><span class="val">₹90</span></div><div class="row"><span class="lbl">500g</span><span class="val">₹170</span></div><div class="row"><span class="lbl">1kg</span><span class="val">₹340</span></div></div></div><p class="item-desc">Spicy gram-flour gathiya, fried crisp — a Surti pantry essential.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Papadi</h4><div class="multi-price"><div class="row"><span class="lbl">250g</span><span class="val">₹90</span></div><div class="row"><span class="lbl">500g</span><span class="val">₹170</span></div><div class="row"><span class="lbl">1kg</span><span class="val">₹340</span></div></div></div><p class="item-desc">Flat, crisp savoury wafers, the base note of every good bhel.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Chaat Chutney</h4><div class="multi-price"><div class="row"><span class="lbl">250g</span><span class="val">₹40</span></div><div class="row"><span class="lbl">500g</span><span class="val">₹70</span></div><div class="row"><span class="lbl">1kg</span><span class="val">₹140</span></div></div></div><p class="item-desc">Our house tamarind-jaggery chutney, sweet and tangy in equal measure.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Khajur Chutney</h4><div class="multi-price"><div class="row"><span class="lbl">250g</span><span class="val">₹50</span></div><div class="row"><span class="lbl">500g</span><span class="val">₹100</span></div><div class="row"><span class="lbl">1kg</span><span class="val">₹200</span></div></div></div><p class="item-desc">Slow-cooked date and tamarind chutney with a deep, mellow sweetness.</p></div>
+      </div>
+      <div class="extras-strip">Bhel Add-ons — Lasan Chutney ₹30 · Green Chutney ₹30 · Churmu Packet ₹10 · Masala Papadi ₹15 · Paani Puri ni Puri (50 nos) ₹60</div>
+    </div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Momos</h3>
+      <div class="grid">
+        <div class="card"><div class="card-top"><h4 class="item-name">Veg Steam Momos (5 pcs)</h4><span class="price">₹69</span></div><p class="item-desc">Soft steamed dumplings packed with lightly spiced mixed vegetables, served with dip.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Veg Fried Momos (5 pcs)</h4><span class="price">₹79</span></div><p class="item-desc">Our veg momos pan-fried to a golden, crisp finish for extra crunch.</p></div>
+      </div>
+      <div class="extras-strip">Extra cheese +₹40.</div>
+    </div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Loaded Fries</h3>
+      <div class="grid">
+        <div class="card"><div class="card-top"><h4 class="item-name">Salted French Fries</h4><span class="price">₹59</span></div><p class="item-desc">Classic golden fries, crisp outside and fluffy within, lightly salted.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Piri Piri French Fries</h4><span class="price">₹79</span></div><p class="item-desc">Fries tossed in fiery piri-piri seasoning for a smoky kick.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Cheese Mayo French Fries</h4><span class="price">₹99</span></div><p class="item-desc">Loaded with melted cheese and creamy mayo drizzle.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Cheese Tandoori Mayo French Fries</h4><span class="price">₹119</span></div><p class="item-desc">Smoky tandoori-spiced mayo over a bed of cheesy fries.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Cheese Chipotle Mayo French Fries</h4><span class="price">₹119</span></div><p class="item-desc">Smoky chipotle mayo and melted cheese for a bold, tangy finish.</p></div>
+      </div>
+      <div class="extras-strip">Extra cheese +₹40 · Extra jalapeño/olive topping +₹20 · Extra corn +₹20.</div>
+    </div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Fast Food Corner</h3>
+      <div class="grid">
+        <div class="card"><div class="card-top"><h4 class="item-name">Bread Butter</h4><span class="price">₹29</span></div><p class="item-desc">Soft bread slices, generously buttered — simple comfort food.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Cheese Bread Butter</h4><span class="price">₹69</span></div><p class="item-desc">Buttered bread finished with a melt of cheese.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Bread Butter Toast</h4><span class="price">₹39</span></div><p class="item-desc">Buttered bread, toasted golden and crisp.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Cheese Bread Butter Toast</h4><span class="price">₹79</span></div><p class="item-desc">Crisp buttered toast layered with gooey melted cheese.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Veg Sandwich</h4><span class="price">₹54</span></div><p class="item-desc">Fresh vegetables layered between soft bread with house chutney.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Veg Cheese Sandwich</h4><span class="price">₹94</span></div><p class="item-desc">Our veg sandwich topped with a generous layer of melted cheese.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Veg Cheese Grill Sandwich</h4><span class="price">₹149</span></div><p class="item-desc">Grilled to a crisp golden finish with vegetables and melted cheese inside.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Aloo Masala Toast Sandwich</h4><span class="price">₹79</span></div><p class="item-desc">Spiced mashed potato filling toasted between crisp bread.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Cheese Aloo Masala Toast</h4><span class="price">₹119</span></div><p class="item-desc">Spiced potato toast finished with a rich layer of cheese.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Veg Cheese Grilled Sandwich</h4><span class="price">₹139</span></div><p class="item-desc">A hearty grilled sandwich packed with veggies and melted cheese.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Cheese Garlic Bread (3 pcs)</h4><span class="price">₹99</span></div><p class="item-desc">Toasted bread brushed with garlic butter and baked with melted cheese.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Cheese Aloo Tikki Burger</h4><span class="price">₹59</span></div><p class="item-desc">A crisp spiced potato patty with melted cheese in a soft bun.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Cheese Double Aloo Tikki Burger</h4><span class="price">₹79</span></div><p class="item-desc">Double the potato patty, double the cheese — a bigger, heartier bite.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Veg Cheese Pizza</h4><span class="price">₹139</span></div><p class="item-desc">A quick-fire veg pizza topped with a generous blanket of cheese.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Italian Cheese Pizza</h4><span class="price">₹169</span></div><p class="item-desc">Classic Italian-style herbs and cheese on a crisp base.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Tandoori Cheese Pizza</h4><span class="price">₹169</span></div><p class="item-desc">Smoky tandoori-spiced veggies with melted cheese on a crisp base.</p></div>
+      </div>
+      <div class="extras-strip">Extra cheese +₹40 · Extra jalapeño +₹20 · Olive topping +₹20 · Extra corn +₹20.</div>
+    </div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Chinese Starters</h3>
+      <div class="grid">
+        <div class="card"><div class="card-top"><h4 class="item-name">Manchurian Dry</h4><div class="multi-price"><div class="row"><span class="lbl">Half</span><span class="val">₹159</span></div><div class="row"><span class="lbl">Full</span><span class="val">₹189</span></div></div></div><p class="item-desc">Crisp fried veg balls tossed in a bold, tangy Indo-Chinese glaze.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Singapuri Manchurian</h4><div class="multi-price"><div class="row"><span class="lbl">Half</span><span class="val">₹169</span></div><div class="row"><span class="lbl">Full</span><span class="val">₹199</span></div></div></div><p class="item-desc">A sweeter, milder Manchurian style with a distinct Singapuri touch.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Schezwan Manchurian</h4><div class="multi-price"><div class="row"><span class="lbl">Half</span><span class="val">₹169</span></div><div class="row"><span class="lbl">Full</span><span class="val">₹199</span></div></div></div><p class="item-desc">Fried veg balls coated in fiery schezwan sauce, loaded with garlic and chilli.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Chinese Crispy Momos (5 pcs)</h4><span class="price">₹149</span></div><p class="item-desc">Momos deep-fried Chinese-style and tossed in a spicy garlic-chilli coating.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Paneer Chilli Dry</h4><span class="price">₹219 <small>full</small></span></div><p class="item-desc">Crisp paneer cubes wok-tossed with capsicum and onion in a spicy chilli glaze.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MAIN COURSE ===================== -->
+  <section class="category" id="mains">
+    <div class="cat-head"><span class="cat-num">02</span><h2 class="cat-title">Main Course</h2></div>
+    <p class="cat-desc">Sauce-forward pastas, wok-tossed noodles and rice, and rich gravies built to be a proper meal on their own.</p>
+    <div class="rule"></div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Pasta</h3>
+      <div class="grid">
+        <div class="card"><div class="card-top"><h4 class="item-name">Red Sauce Pasta</h4><span class="price">₹209</span></div><p class="item-desc">Penne tossed in a rich, tangy tomato sauce with Italian herbs.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">White Sauce Pasta</h4><span class="price">₹209</span></div><p class="item-desc">Creamy béchamel-style white sauce coating perfectly cooked penne.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Pink Sauce Pasta</h4><span class="price">₹219</span></div><p class="item-desc">A creamy marriage of red and white sauces for a balanced, mellow richness.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Piri Piri Pasta</h4><span class="price">₹219</span></div><p class="item-desc">Penne tossed in a fiery, smoky piri-piri sauce for a bold kick.</p></div>
+      </div>
+      <div class="extras-strip">Extra cheese +₹40 · Extra jalapeño +₹20 · Olive topping +₹20 · Extra corn +₹20.</div>
+    </div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Rice — Half / Full</h3>
+      <div class="grid">
+        <div class="card"><div class="card-top"><h4 class="item-name">Veg Fried Rice</h4><div class="multi-price"><div class="row"><span class="lbl">Half</span><span class="val">₹159</span></div><div class="row"><span class="lbl">Full</span><span class="val">₹189</span></div></div></div><p class="item-desc">Wok-tossed rice with fresh vegetables and classic soy-garlic seasoning.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Schezwan Fried Rice</h4><div class="multi-price"><div class="row"><span class="lbl">Half</span><span class="val">₹169</span></div><div class="row"><span class="lbl">Full</span><span class="val">₹199</span></div></div></div><p class="item-desc">Fried rice tossed in fiery schezwan sauce with a punch of garlic and chilli.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Singapuri Rice</h4><div class="multi-price"><div class="row"><span class="lbl">Half</span><span class="val">₹169</span></div><div class="row"><span class="lbl">Full</span><span class="val">₹199</span></div></div></div><p class="item-desc">A milder, subtly sweet fried rice in the Singapuri style.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Burnt Garlic Rice</h4><div class="multi-price"><div class="row"><span class="lbl">Half</span><span class="val">₹169</span></div><div class="row"><span class="lbl">Full</span><span class="val">₹199</span></div></div></div><p class="item-desc">Fried rice finished with deeply roasted, smoky burnt garlic.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Paneer Fried Rice</h4><span class="price">₹199 <small>full</small></span></div><p class="item-desc">Fried rice loaded with soft paneer cubes for extra bite.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Triple Schezwan Rice</h4><span class="price">₹219 <small>full</small></span></div><p class="item-desc">A loaded schezwan rice with a triple hit of vegetables, sauce and spice.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Chinese Bhel</h4><span class="price">₹189 <small>full</small></span></div><p class="item-desc">Crispy fried noodles tossed street-chaat style with a tangy Indo-Chinese twist.</p></div>
+      </div>
+    </div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Noodles — Half / Full</h3>
+      <div class="grid">
+        <div class="card"><div class="card-top"><h4 class="item-name">Hakka Noodles</h4><div class="multi-price"><div class="row"><span class="lbl">Half</span><span class="val">₹159</span></div><div class="row"><span class="lbl">Full</span><span class="val">₹189</span></div></div></div><p class="item-desc">Classic wok-tossed noodles with vegetables in a light soy seasoning.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Schezwan Noodles</h4><div class="multi-price"><div class="row"><span class="lbl">Half</span><span class="val">₹169</span></div><div class="row"><span class="lbl">Full</span><span class="val">₹199</span></div></div></div><p class="item-desc">Noodles tossed in fiery schezwan sauce loaded with garlic and chilli.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Singapore Noodles</h4><div class="multi-price"><div class="row"><span class="lbl">Half</span><span class="val">₹169</span></div><div class="row"><span class="lbl">Full</span><span class="val">₹199</span></div></div></div><p class="item-desc">A mildly sweet, curry-kissed noodle preparation in the Singapore style.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Paneer Noodles</h4><span class="price">₹199 <small>full</small></span></div><p class="item-desc">Wok-tossed noodles loaded with soft paneer cubes.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Burnt Garlic Noodles</h4><span class="price">₹189 <small>full</small></span></div><p class="item-desc">Noodles finished with deeply roasted, smoky burnt garlic.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Cold Bhel</h4><div class="multi-price"><div class="row"><span class="lbl">Half</span><span class="val">₹169</span></div><div class="row"><span class="lbl">Full</span><span class="val">₹179</span></div></div></div><p class="item-desc">Chilled tossed noodles finished chaat-style — cool, tangy and refreshing.</p></div>
+      </div>
+    </div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Gravies</h3>
+      <div class="grid">
+        <div class="card"><div class="card-top"><h4 class="item-name">Manchurian Gravy</h4><div class="multi-price"><div class="row"><span class="lbl">Half</span><span class="val">₹159</span></div><div class="row"><span class="lbl">Full</span><span class="val">₹189</span></div></div></div><p class="item-desc">Fried veg balls simmered in a thick, savoury Manchurian gravy — best with rice.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Paneer Chilli Gravy</h4><span class="price">₹219 <small>full</small></span></div><p class="item-desc">Soft paneer simmered in a spicy, saucy chilli-garlic gravy.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Dragon Paneer</h4><span class="price">₹229 <small>full</small></span></div><p class="item-desc">Crisp paneer in a bold, fiery dragon-style sauce with a nutty crunch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DESSERTS ===================== -->
+  <section class="category" id="desserts">
+    <div class="cat-head"><span class="cat-num">03</span><h2 class="cat-title">Desserts</h2></div>
+    <p class="cat-desc">A sweet finish to round off the meal.</p>
+    <div class="rule"></div>
+    <div class="grid">
+      <div class="card"><div class="card-top"><h4 class="item-name">Gulab Jamun (2 pcs)</h4><span class="price">₹40</span></div><p class="item-desc">Soft, syrup-soaked milk dumplings — warm, spongy and lightly cardamom-scented.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== BEVERAGES ===================== -->
+  <section class="category" id="beverages">
+    <div class="cat-head"><span class="cat-num">04</span><h2 class="cat-title">Beverages</h2></div>
+    <p class="cat-desc">Cooling waters, chaas and soft drinks to balance the spice.</p>
+    <div class="rule"></div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Paani Puri Nu Paani — 500ml / 1ltr</h3>
+      <div class="grid">
+        <div class="card"><div class="card-top"><h4 class="item-name">Regular Paani</h4><div class="multi-price"><div class="row"><span class="lbl">500ml</span><span class="val">₹40</span></div><div class="row"><span class="lbl">1ltr</span><span class="val">₹60</span></div></div></div><p class="item-desc">The classic tangy-spiced pani puri water, chilled and ready to pour.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Jeeru Paani</h4><div class="multi-price"><div class="row"><span class="lbl">500ml</span><span class="val">₹40</span></div><div class="row"><span class="lbl">1ltr</span><span class="val">₹60</span></div></div></div><p class="item-desc">Cumin-forward pani with a warm, earthy edge.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Lasan Paani</h4><div class="multi-price"><div class="row"><span class="lbl">500ml</span><span class="val">₹40</span></div><div class="row"><span class="lbl">1ltr</span><span class="val">₹60</span></div></div></div><p class="item-desc">Bold, garlicky pani with a sharp, spicy finish.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Hajma Hajam Paani</h4><div class="multi-price"><div class="row"><span class="lbl">500ml</span><span class="val">₹40</span></div><div class="row"><span class="lbl">1ltr</span><span class="val">₹60</span></div></div></div><p class="item-desc">A digestive spice-mix pani, tangy with a distinctive masala punch.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Fudina Paani</h4><div class="multi-price"><div class="row"><span class="lbl">500ml</span><span class="val">₹40</span></div><div class="row"><span class="lbl">1ltr</span><span class="val">₹60</span></div></div></div><p class="item-desc">Fresh mint-forward pani, cooling and refreshing.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Rajwadi Paani</h4><div class="multi-price"><div class="row"><span class="lbl">500ml</span><span class="val">₹40</span></div><div class="row"><span class="lbl">1ltr</span><span class="val">₹60</span></div></div></div><p class="item-desc">A royal-style blend of spices for a richer, more layered pani.</p></div>
+      </div>
+    </div>
+
+    <div class="subgroup">
+      <h3 class="subgroup-title">Drinks</h3>
+      <div class="grid">
+        <div class="card"><div class="card-top"><h4 class="item-name">Drinking Water</h4><span class="mrp-tag">MRP</span></div><p class="item-desc">Packaged drinking water.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Coldrinks</h4><span class="mrp-tag">MRP</span></div><p class="item-desc">Chilled soft drinks, assorted flavours.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Cold Coco (200ml)</h4><span class="price">₹50</span></div><p class="item-desc">Chilled, creamy chocolate milk — a sweet, kid-favourite cooler.</p></div>
+        <div class="card"><div class="card-top"><h4 class="item-name">Masala Chhash</h4><span class="price">₹20</span></div><p class="item-desc">Spiced buttermilk with roasted cumin and fresh herbs — the perfect palate reset.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-brand">Shree Nareshbhai Bhelwala</div>
+  <div>A legacy of Taste — serving Surat's favourite chaat, bhel &amp; more.</div>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('section.category');
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const target = document.getElementById(btn.dataset.target);
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        buttons.forEach(b=>b.classList.remove('active'));
+        const activeBtn = document.querySelector(`.tab-btn[data-target="${entry.target.id}"]`);
+        if(activeBtn) activeBtn.classList.add('active');
+      }
+    });
+  }, {rootMargin:"-40% 0px -55% 0px", threshold:0});
+
+  sections.forEach(s=>observer.observe(s));
+</script>
+
+</body>
+</html>
